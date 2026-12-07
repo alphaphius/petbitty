@@ -19,7 +19,7 @@ GitHub Releases is the default update source. Use **Check for Updates…** in th
 
 ## Try the local app
 
-Requires macOS 14 or later and Apple's free Command Line Tools or Xcode. No Node.js, paid developer account, server or API key is required.
+Requires macOS 14 or later and Apple's free Command Line Tools or Xcode with the macOS 26 SDK. No Node.js, paid developer account, server or API key is required.
 
 ```bash
 xcode-select --install # Only if Apple's developer tools are not installed
