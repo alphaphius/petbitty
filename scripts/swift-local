@@ -1,0 +1,25 @@
+#!/bin/bash
+# Work around a mixed-version Command Line Tools installation locally.
+# Apple's old private PackageDescription interface can shadow the new public
+# one. Never change the system toolchain: mirror only its public interfaces.
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+source_api="$(xcode-select -p)/usr/lib/swift/pm/ManifestAPI"
+local_api="$root/.toolchain/ManifestAPI"
+if [[ ! -f "$local_api/PackageDescription.swiftmodule/arm64-apple-macos.swiftinterface" ]]; then
+  mkdir -p "$local_api/PackageDescription.swiftmodule"
+  cp "$source_api"/PackageDescription.swiftmodule/*.swiftinterface "$local_api/PackageDescription.swiftmodule/"
+  for arch in arm64 x86_64; do
+    cp "$source_api/PackageDescription.swiftmodule/$arch-apple-macos.swiftinterface" "$local_api/PackageDescription.swiftmodule/$arch-apple-macos.private.swiftinterface"
+  done
+fi
+args=()
+for arg in "$@"; do
+  if [[ "$arg" == "$source_api" ]]; then
+    # Keep dynamic libraries available from the original path as well.
+    args+=("$local_api")
+  else
+    args+=("$arg")
+  fi
+done
+exec /usr/bin/xcrun swiftc -L "$source_api" -Xlinker -rpath -Xlinker "$source_api" "${args[@]}"

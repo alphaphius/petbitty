@@ -1,0 +1,20 @@
+name: Check Petbitty source
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check core behavior
+        run: bash scripts/test-core.sh
+      - name: Check animation and clip metadata
+        run: |
+          bash scripts/test-animation.sh
+          bash scripts/test-clips.sh
+          bash scripts/test-actions.sh
+          bash scripts/test-dashboard.sh

@@ -1,0 +1,14 @@
+.build/
+.toolchain/
+dist/
+.DS_Store
+.swiftpm/
+*.log
+
+# Local preview assets remain separate from the public source tree.
+Resources/Characters/
+docs/screenshots/
+docs/archived-designs/
+docs/character-assets/
+docs/previews/
+docs/audits/*.png
