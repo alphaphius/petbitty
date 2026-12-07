@@ -9,6 +9,9 @@ A free native macOS companion written in Swift, SwiftUI and AppKit. Let Apricot 
 The first public build supports Apple silicon on macOS 14 or later. Download the signed disk image and SHA-256 checksums from [GitHub Releases](https://github.com/alphaphius/petbitty/releases/latest).
 
 ```bash
+brew tap alphaphius/petbitty
+# Homebrew 7: trust this cask after reviewing the tap.
+brew trust --cask alphaphius/petbitty/petbitty
 brew install --cask alphaphius/petbitty/petbitty
 ```
 
@@ -40,6 +43,9 @@ Petbitty uses a local ad-hoc signature and is **not notarized by Apple**. macOS 
 The custom tap is maintained at [alphaphius/homebrew-petbitty](https://github.com/alphaphius/homebrew-petbitty).
 
 ```bash
+brew tap alphaphius/petbitty
+# Homebrew 7: trust this cask after reviewing the tap.
+brew trust --cask alphaphius/petbitty/petbitty
 brew install --cask alphaphius/petbitty/petbitty
 ```
 
