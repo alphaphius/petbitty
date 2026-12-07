@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   core:
-    runs-on: macos-15
+    runs-on: macos-26-arm64
     steps:
       - uses: actions/checkout@v4
       - name: Check core behavior
@@ -32,3 +32,18 @@ jobs:
           test -f "$app/Contents/Resources/Characters/apricot.png"
           test -f "$app/Contents/Resources/Characters/mint.png"
           test "$(find "$app/Contents/Resources/Characters" -type f | wc -l | tr -d ' ')" = 4
+      - name: Install and verify the published Apple silicon disk image
+        if: runner.arch == 'ARM64'
+        run: |
+          root="$(mktemp -d)"
+          cd "$root"
+          base="https://github.com/alphaphius/petbitty/releases/download/v0.8.1"
+          curl --fail --silent --show-error --location --remote-name "$base/Petbitty-0.8.1-arm64.dmg"
+          curl --fail --silent --show-error --location --remote-name "$base/SHA256SUMS.txt"
+          shasum -a 256 -c SHA256SUMS.txt
+          mkdir mount Applications
+          trap 'hdiutil detach "$root/mount" >/dev/null 2>&1 || true' EXIT
+          hdiutil attach -readonly -nobrowse -mountpoint "$root/mount" Petbitty-0.8.1-arm64.dmg
+          ditto mount/Petbitty.app Applications/Petbitty.app
+          codesign --verify --deep --strict Applications/Petbitty.app
+          test "$(plutil -extract CFBundleShortVersionString raw Applications/Petbitty.app/Contents/Info.plist)" = 0.8.1
