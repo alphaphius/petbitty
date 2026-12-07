@@ -9,6 +9,7 @@ import PetbittyCore
         var custom: Bool
         var id: String { pack.id }
     }
+    private(set) var defaultID = "somjeed"
     private(set) var entries: [Entry] = []
     private var cache: [String: [NSImage]] = [:]
     private var sheets: [String: CGImage] = [:]
@@ -20,6 +21,8 @@ import PetbittyCore
         try FileManager.default.createDirectory(at: AppFiles.characters, withIntermediateDirectories: true)
         let bundled = Bundle.main.resourceURL!.appendingPathComponent("Characters")
         try load(folder: bundled, custom: false)
+        guard let first = entries.map(\.id).sorted().first else { throw PackError.invalidImage }
+        defaultID = entries.contains { $0.id == "somjeed" } ? "somjeed" : first
         for directory in (try? FileManager.default.contentsOfDirectory(at: AppFiles.characters, includingPropertiesForKeys: nil)) ?? [] {
             try? load(folder: directory, custom: true)
         }
@@ -30,7 +33,6 @@ import PetbittyCore
             if a != b { return a < b }
             return $0.pack.name.localizedStandardCompare($1.pack.name) == .orderedAscending
         }
-        guard order.allSatisfy({ id in entries.contains(where: { $0.id == id && !$0.custom }) }) else { throw PackError.invalidImage }
     }
 
     private func load(folder: URL, custom: Bool) throws {

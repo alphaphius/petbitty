@@ -68,7 +68,7 @@ struct BalloonContent: Identifiable {
         var prefs = (try? JSONDecoder().decode(Preferences.self, from: Data(contentsOf: AppFiles.settings))) ?? Preferences()
         prefs.normalize()
         if let until = prefs.hideUntil, until <= Date() { prefs.hideUntil = nil }
-        if !sprites.entries.contains(where: { $0.id == prefs.character }) { prefs.character = "somjeed" }
+        if !sprites.entries.contains(where: { $0.id == prefs.character }) { prefs.character = sprites.defaultID }
         director = ActionDirector(pack: sprites.entries.first(where: { $0.id == prefs.character })!.pack)
         preferences = prefs
         var initialRuntime = PetRuntime(mode: prefs.mode)
@@ -476,7 +476,7 @@ struct BalloonContent: Identifiable {
     func removeCharacter(_ id: String) {
         do {
             try sprites.removePack(id)
-            if preferences.character == id { preferences.character = "somjeed" }
+            if preferences.character == id { preferences.character = sprites.defaultID }
             modelRevision += 1
         } catch { self.error = error.localizedDescription }
     }

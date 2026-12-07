@@ -3,7 +3,8 @@ import AppKit
 extension AppState {
     func checkForUpdates() async {
         guard !checkingUpdate else { return }
-        let repository = preferences.githubRepository.trimmingCharacters(in: .whitespacesAndNewlines)
+        let configured = preferences.githubRepository.trimmingCharacters(in: .whitespacesAndNewlines)
+        let repository = configured.isEmpty ? Preferences.defaultGitHubRepository : configured
         let parts = repository.split(separator: "/", omittingEmptySubsequences: false)
         guard parts.count == 2, parts.allSatisfy({ !$0.isEmpty && $0.allSatisfy { $0.isASCII && ($0.isLetter || $0.isNumber || "-_.".contains($0)) } }) else {
             updateStatus = "Enter the publisher's GitHub owner/repository first."

@@ -18,3 +18,17 @@ jobs:
           bash scripts/test-clips.sh
           bash scripts/test-actions.sh
           bash scripts/test-dashboard.sh
+      - name: Build and install starter edition to an isolated directory
+        run: |
+          bash scripts/build-app.sh
+          bash scripts/package-dmg.sh
+          root="$(mktemp -d)"
+          mkdir "$root/mount" "$root/Applications"
+          trap 'hdiutil detach "$root/mount" >/dev/null 2>&1 || true' EXIT
+          hdiutil attach -readonly -nobrowse -mountpoint "$root/mount" dist/Petbitty.dmg
+          ditto "$root/mount/Petbitty.app" "$root/Applications/Petbitty.app"
+          app="$root/Applications/Petbitty.app"
+          codesign --verify --deep --strict "$app"
+          test -f "$app/Contents/Resources/Characters/apricot.png"
+          test -f "$app/Contents/Resources/Characters/mint.png"
+          test "$(find "$app/Contents/Resources/Characters" -type f | wc -l | tr -d ' ')" = 4

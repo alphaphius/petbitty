@@ -2,13 +2,17 @@
 
 **Tiny characters for your desktop.**
 
-A free, native macOS menu bar companion written in Swift, SwiftUI and AppKit. Choose from 53 characters, including Dewdrop the jumping dolphin, a little sailing ship, capybara, seedling spirit, cream pudding slime and soft-spined hedgehog and let them walk or crawl along the bottom edge of your screen, rest in place, or share an occasional photo or system balloon.
+A free native macOS companion written in Swift, SwiftUI and AppKit. Let Apricot or Mint walk along your screen edge, or import your own companion.
 
-## Status
+## Download
 
-The public repository contains the Swift source and core checks. The local 0.8.0 preview also has 53 character packs. A public installer and Homebrew tap are pending a distributable character set.
+The first public build supports Apple silicon on macOS 14 or later. Download the signed disk image and SHA-256 checksums from [GitHub Releases](https://github.com/alphaphius/petbitty/releases/latest).
 
-To check the public source on macOS with Xcode or Command Line Tools, run `bash scripts/test-core.sh`. The app build and the artwork-dependent tests below require a complete local `Resources/Characters/` directory. See [releasing](docs/RELEASING.md) for release requirements.
+```bash
+brew install --cask alphaphius/petbitty/petbitty
+```
+
+GitHub Releases is the default update source. Use **Check for Updates…** in the menu bar to find and open a newer release.
 
 ## Try the local app
 
@@ -25,26 +29,25 @@ Builds the architecture of your Mac (Apple silicon or Intel). The menu bar paw i
 
 Quit the running app before rebuilding. The build script refuses to overwrite an active app's executable or signature.
 
-## Install a published release (planned)
+## Install from a disk image
 
-The simplest installation is to download `Petbitty.dmg` from this repository's Releases page, open it, and drag `Petbitty.app` to Applications. Then open Petbitty from Applications or Spotlight.
+The simplest installation is to download the Apple silicon `.dmg` from this repository's Releases page, open it, and drag `Petbitty.app` to Applications. Then open Petbitty from Applications or Spotlight.
 
 Petbitty uses a local ad-hoc signature and is **not notarized by Apple**. macOS may block its first launch. If you trust the download, try opening it, then go to **System Settings → Privacy & Security → Open Anyway** if that option is offered. macOS behavior varies by version and policy. Do not disable Gatekeeper or System Integrity Protection.
 
-### Homebrew (after the tap is published)
+### Homebrew
 
-The publisher will maintain a free custom tap. Replace `OWNER` with the actual publishing account; these commands are examples, not a currently available installation:
+The custom tap is maintained at [alphaphius/homebrew-petbitty](https://github.com/alphaphius/homebrew-petbitty).
 
 ```bash
-brew tap OWNER/petbitty
-brew install --cask petbitty
+brew install --cask alphaphius/petbitty/petbitty
 ```
 
 To update through Homebrew:
 
 ```bash
 brew update
-brew upgrade --cask petbitty
+brew upgrade --cask alphaphius/petbitty/petbitty
 ```
 
 Homebrew does not remove macOS's security checks. This app is not submitted to the official Homebrew Cask repository. `npx` and Node.js are not needed.
@@ -67,13 +70,13 @@ System Info timing fields now preserve partially typed numbers and the caret whi
 
 ## Using Petbitty
 
-- **Characters:** search and choose among 53 bundled characters, or import a character folder. The new collection adds 41 cartoon cats and dogs. The 41 cartoon packs have four or five walking poses, a distance-based walking cadence, and drawn transitions for sitting, falling asleep, waking and edge turns. Corgi also has animated idle, sleep and play clips.
+- **Characters:** pick Apricot or Mint, or import a character folder. The starter companions have walk, idle and sleep animations.
 - **Display:** adjust size, opacity, screen, click-through and vertical position. Choose **Screen bottom** or **Above the Dock** as the bottom reference. Move the slider, enter a signed **Vertical offset** in points, or use **Lower / Higher** for one-point steps. Negative values move down; positive values move up. **Align to Screen Bottom** sets the visible idle ground to the physical bottom, compensating for transparent sprite padding even after resizing. Positions are saved separately for each bundled or imported character. Walking stays horizontal at the selected height. Extreme offsets are constrained to keep part of the character reachable after a display change. Screen-bottom mode may overlap the Dock; choose Above the Dock to leave space for it.
 - **Movement:** walk along the bottom edge with eased starts, stops and turns. Actions finish a cycle before settling, sleeping or waking; play and stretch finish once. Each action has its own timing and holds. Stay in place keeps idle animation; Pause preserves the exact pose, including transitions. System Reduce Motion is respected. Pebble crawls at 28% of the selected walking speed.
 - **Balloons:** import local photos, add a message, choose the interval in minutes or hours and how long each balloon appears. One balloon appears at a time.
 - **System Info:** choose from eleven categories: battery/charging, CPU usage, estimated RAM usage with used/total GiB, free disk space, swap usage, network download/upload, awake time, thermal pressure, power source/Low Power Mode, CPU load average, and battery temperature on supported Macs. Each category has its own switch; new optional categories start off so existing selections stay intact. Set **Show every** in seconds, minutes or hours (1 second–24 hours), and **Hide after** in seconds (1–60). The same controls are available under **Balloons → System balloon timing**. Selected readings rotate, one per balloon; a round is skipped if another balloon is still visible. Changes apply to the next scheduled balloon and survive restarting. Unsupported readings are skipped.
 - **Schedule:** hide for any number of minutes or hours and return to the previous mode automatically, including after restarting the app. Quiet hours silence scheduled balloons.
-- **Updates & About:** configure the publisher's `owner/repository` to check GitHub Releases and open an available update's download page. Automatic replacement/relaunch is not implemented yet.
+- **Updates & About:** check the default GitHub Releases repository or set a custom `owner/repository` and open an available update's download page. Automatic replacement/relaunch is not implemented yet.
 
 Readings refresh every five seconds. Network throughput averages physical `en*` Ethernet/Wi-Fi interface byte counters between samples and is shown in decimal KB/s or MB/s; VPN, loopback and AWDL traffic are not counted separately. The first sample waits for a baseline. RAM/swap use binary GiB; memory remains an estimate, not Activity Monitor's memory-pressure score. Awake time excludes sleep. CPU load averages cover 1/5/15 minutes and are task counts, not percentages. Thermal pressure is macOS's Nominal/Fair/Serious/Critical state, **not a sensor temperature in °C**. These readings use local native APIs without an administrator helper or additional service.
 
@@ -222,7 +225,7 @@ The metrics fixture exercises all six additional native switches and verifies sa
 
 ## License and artwork
 
-Source code and documentation use the [MIT license](LICENSE). Character images are excluded from that grant: the current artwork was generated from the supplied visual reference. Confirm character distribution rights before public publication; the code license does not grant rights to the reference artwork.
+Source code, documentation, and the original Apricot and Mint starter packs use the [MIT license](LICENSE). The starter packs are drawn by the included generator. Supplied reference artwork and the separate local preview character collection are excluded.
 
 ## Chubby Beetle and full Dashboard interaction (0.6.1)
 

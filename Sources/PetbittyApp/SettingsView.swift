@@ -98,6 +98,7 @@ struct SettingsView: View {
         } message: { Text(state.error ?? "") }
     }
 
+    private var appVersion: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.8.1" }
     private var sidebar: some View {
         VStack(alignment: .leading, spacing: 7) {
             HStack(spacing: 9) {
@@ -117,7 +118,7 @@ struct SettingsView: View {
             }
             } }
             Spacer(minLength:0)
-            Text("v0.8.0 · Local preview").font(.caption).foregroundStyle(.secondary).padding(.horizontal,12).padding(.vertical,8)
+            Text("v\(appVersion)").font(.caption).foregroundStyle(.secondary).padding(.horizontal,12).padding(.vertical,8)
         }.padding(.horizontal, 12).padding(.bottom, 8).frame(width: 180)
             .background(.bar)
     }
@@ -437,7 +438,7 @@ struct SettingsView: View {
 
     private var updatesPage: some View {
         VStack(alignment: .leading, spacing: 22) {
-            GroupBox("Petbitty 0.8.0") {
+            GroupBox("Petbitty \(appVersion)") {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Tiny characters for your desktop.").font(.headline)
                     Text("A native macOS app. Free to use. No account, subscription or paid server. Your photos and settings stay on this Mac.")

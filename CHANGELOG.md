@@ -1,5 +1,11 @@
 # Changes
 
+## 0.8.1
+
+- First public Apple silicon release, with the original Apricot and Mint companions.
+- Default update checks to the Petbitty GitHub Releases page.
+- Build starter character packs from source without local preview artwork.
+
 ## 0.8.0 (build 17)
 
 - Choose a supported output device per app and raise application gain up to 200%.

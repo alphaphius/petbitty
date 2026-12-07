@@ -24,7 +24,16 @@ xcrun swiftc -swift-version 5 -O -parse-as-library -target "$(uname -m)-apple-ma
 mkdir -p "$app/Contents/Frameworks"
 cp .build/local/libPetbittyCore.dylib "$app/Contents/Frameworks/"
 cp Resources/Info.plist "$app/Contents/Info.plist"
-cp -R Resources/Characters "$app/Contents/Resources/"
+if [[ "${PETBITTY_USE_LOCAL_ARTWORK:-0}" == 1 ]]; then
+  character_source="$PWD/Resources/Characters"
+else
+  character_source="$PWD/.build/local/starter-characters"
+  xcrun swift scripts/make-starter-characters.swift "$character_source"
+fi
+staged_chars="$(mktemp -d "$app/Contents/Resources/.characters.XXXXXX")"
+cp -R "$character_source/." "$staged_chars/"
+rm -rf "$app/Contents/Resources/Characters"
+mv "$staged_chars" "$app/Contents/Resources/Characters"
 xcrun swift scripts/make-icon.swift .build/local/Petbitty.iconset
 iconutil -c icns .build/local/Petbitty.iconset -o "$app/Contents/Resources/Petbitty.icns"
 # Finder/iCloud may attach FinderInfo while the bundle is being assembled.

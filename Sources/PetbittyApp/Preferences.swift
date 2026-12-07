@@ -73,7 +73,8 @@ struct Preferences: Codable, Equatable {
     var quietEnd = 8
     var hideUntil: Date?
     var photos: [String] = []
-    var githubRepository = ""
+    static let defaultGitHubRepository = "alphaphius/petbitty"
+    var githubRepository = Self.defaultGitHubRepository
     var checkUpdatesOnLaunch = false
 
     func isEnabled(_ metric: ExtraMetric) -> Bool { extraMetrics?.contains(metric.rawValue) ?? false }
